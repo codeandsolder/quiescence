@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   rust:
-    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@9a5b41e92d85ff62adafb87af52660dcf26abddf # main
+    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@e0922d7c0772cdc8990c05505fe40fef9f1fc59d # main
     with:
       test-suites: |
         [{"name":"workspace","cargo":["--locked","--workspace","--all-targets"]}]
@@ -29,7 +29,7 @@ jobs:
     name: CI merge gate
     if: ${{ always() }}
     needs: [rust]
-    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@9a5b41e92d85ff62adafb87af52660dcf26abddf # main
+    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@e0922d7c0772cdc8990c05505fe40fef9f1fc59d # main
     with:
       needs-json: ${{ toJSON(needs) }}
       expected-results: |
