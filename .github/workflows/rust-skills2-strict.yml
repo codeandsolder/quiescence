@@ -2,6 +2,7 @@ name: Strict Rust
 
 on:
   pull_request:
+  merge_group:
   workflow_dispatch:
   push:
     branches: [main]
@@ -15,6 +16,16 @@ permissions:
 
 jobs:
   strict-rust:
-    uses: codeandsolder/rust-skills2/.github/workflows/strict-rust.yml@55ac92efe89656b085a0210b8cec4f1431d96406 # main
+    uses: codeandsolder/rust-skills2/.github/workflows/strict-rust.yml@65ee1e047537ef41d476e08d97feb8b631e951fa # main
     with:
       ban-python-outside-ci: true
+
+  merge-gate:
+    name: Strict Rust merge gate
+    if: ${{ always() }}
+    needs: [strict-rust]
+    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@5b72e3865937d6e85e9ea485af9d04ec83343c5f # main
+    with:
+      needs-json: ${{ toJSON(needs) }}
+      expected-results: |
+        [["strict-rust","success"]]
